@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Petri — culture report</title>
+<title>Umwelt Culture — 環世界の培養</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@400;600&display=swap" rel="stylesheet">
@@ -57,7 +57,7 @@ mark{background:var(--acc);color:var(--accInk);padding:0 .15em}
 </style>
 <header class="dochead">
   <div class="dh">
-    <div class="brand"><svg class="mk" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="3.4" style="width:15px;height:15px" aria-hidden="true"><path d="M22 2v40M2 22h40M7.9 7.9l28.2 28.2M36.1 7.9 7.9 36.1"/></svg><b>Petri Laboratory</b><span>Culture report</span></div>
+    <div class="brand"><svg class="mk" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="3.4" style="width:15px;height:15px" aria-hidden="true"><path d="M22 2v40M2 22h40M7.9 7.9l28.2 28.2M36.1 7.9 7.9 36.1"/></svg><b>Umwelt Culture</b><span>Lab report</span></div>
     <div class="docmeta"><span>Doc. <b id="docNo">PL-00000000</b></span><span>Rev. <b>08</b></span><span>§ <b id="docSec">1</b> / 5</span><span><b id="hclock">--:--:--</b></span></div>
     <button id="lang" class="lang" type="button">EN</button>
   </div>
@@ -375,7 +375,7 @@ footer{border-top:2px solid var(--ink);margin-top:20px}
 footer div{max-width:1720px;margin:0 auto;padding:12px clamp(14px,2vw,28px) 24px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:500 10px/1.5 var(--mono);text-transform:uppercase;color:var(--dim)}
 </style>
 <div id="modal" hidden><div class="box"><img id="snapImg" alt="保存用の画像"><p id="mhint"></p><div class="row" style="justify-content:center"><button id="close" type="button"><span data-en="Close">閉じる</span></button><button id="dlBtn" class="cta" type="button" hidden><span data-en="Save image">画像を保存</span><i>→</i></button></div><p id="mstat" aria-live="polite"></p></div></div>
-<footer><div><span>Petri Laboratory — digital agar art · culture report</span><span data-en="Imaginary organisms. Numerology, Solfeggio and planetary tones are artistic conceits, not science.">架空の微生物です。数秘・ソルフェジオ周波数・惑星音は作品としての見立てで、科学的な対応を主張するものではありません。</span></div></footer>
+<footer><div><span>Umwelt Culture — digital agar art · lab report</span><span data-en="Imaginary organisms. Numerology, Solfeggio and planetary tones are artistic conceits, not science.">架空の微生物です。数秘・ソルフェジオ周波数・惑星音は作品としての見立てで、科学的な対応を主張するものではありません。</span></div></footer>
 
 <script>/* ===== core: maths, readings, simulation (no DOM) ===== */
 const TAU=Math.PI*2;
@@ -921,8 +921,8 @@ const evName=e=>({inoc:L(`接種（${e.v}点）`,`Inoculated (${e.v} points)`),c
 function logTable(el,sim,tfmt){const rows=sim.log.slice(-14);el.innerHTML=`<thead><tr><th>${L('時点','When')}</th><th>${L('事象','Event')}</th></tr></thead><tbody>${rows.map(e=>`<tr><td>${tfmt(e.t)}</td><td>${evName(e)}</td></tr>`).join('')}</tbody>`;}
 
 /* ---------- export ---------- */
-let dl=null,dlBlob=null,dlName='petri.png';
-function showImg(cv,name){dlBlob=null;dlName=(name||'petri')+'.png';$('mstat').textContent='';$('snapImg').src=cv.toDataURL('image/png');cv.toBlob(b=>{dlBlob=b;},'image/png');
+let dl=null,dlBlob=null,dlName='umweltculture.png';
+function showImg(cv,name){dlBlob=null;dlName=(name||'umweltculture')+'.png';$('mstat').textContent='';$('snapImg').src=cv.toDataURL('image/png');cv.toBlob(b=>{dlBlob=b;},'image/png');
  $('mhint').textContent=dl?L('「画像を保存」で端末に保存できます。うまくいかないときは画像を長押ししてください。','Use “Save image”. If that fails, long-press the image.'):L('画像を長押し（右クリック）して保存してください。','Long-press (or right-click) the image to save it.');$('modal').hidden=false;(dl?$('dlBtn'):$('close')).focus();}
 (async()=>{for(let i=0;i<40&&!(window.claude&&window.claude.use);i++)await new Promise(r=>setTimeout(r,250));try{if(window.claude&&window.claude.use)dl=await window.claude.use('downloads');}catch(e){dl=null;}if(dl||!/claude|anthropic/.test(location.hostname))$('dlBtn').hidden=false;})();
 $('dlBtn').onclick=async()=>{if(!dl){if(!dlBlob)return;const a=document.createElement('a'),url=URL.createObjectURL(dlBlob);a.href=url;a.download=dlName;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);$('mstat').textContent=L('保存しました。','Saved.');return;}if(!dlBlob){$('mstat').textContent=L('準備中です。もう一度押してください。','Preparing — press again.');return;}try{await dl.save({filename:dlName,data:dlBlob});$('mstat').textContent=L('保存しました。','Saved.');}catch(e){$('mstat').textContent=L('保存できませんでした。画像を長押ししてください。','Could not save. Long-press the image.');}};
@@ -937,7 +937,7 @@ async function card(v,info){
  const D=cardDark,bg=D?'#0d0e0e':'#ffffff',ink=D?'#eef0ee':'#111312',dim=D?'#8c928f':'#6c716e',line=D?'#2c312f':'#d6d9d7',gridc=D?'rgba(255,255,255,.06)':'rgba(0,0,0,.06)',acc='#40dcd8',M='"DM Mono",monospace',G='"Zen Kaku Gothic New",sans-serif',S='"Source Serif 4","Zen Old Mincho",serif';
  x.fillStyle=bg;x.fillRect(0,0,Wc,Hc);x.textBaseline='alphabetic';
  x.fillStyle=ink;x.font=`600 30px "Archivo",${G}`;x.fillText('CULTURE RECORD SHEET',60,78);x.font=`500 18px ${G}`;x.fillStyle=dim;x.fillText(L('培養記録票','Culture record sheet'),60,106);
- x.textAlign='right';x.font=`500 18px ${M}`;x.fillStyle=ink;x.fillText('Petri Laboratory',1020,78);x.fillStyle=dim;x.fillText(info.kind,1020,106);star(x,1020-x.measureText(info.kind).width-18,100,8,acc);x.textAlign='left';
+ x.textAlign='right';x.font=`500 18px ${M}`;x.fillStyle=ink;x.fillText('Umwelt Culture',1020,78);x.fillStyle=dim;x.fillText(info.kind,1020,106);star(x,1020-x.measureText(info.kind).width-18,100,8,acc);x.textAlign='left';
  x.fillStyle=ink;x.fillRect(60,124,960,3);
  const box=[['SPECIMEN No.',info.code],['DATE',info.date],['MEDIUM',info.medium],[info.whoK,info.who]];
  box.forEach(([k,vv],i)=>{const X=60+i*240;x.strokeStyle=ink;x.lineWidth=1;x.strokeRect(X+.5,140.5,240,74);x.font=`500 14px ${M}`;x.fillStyle=dim;x.fillText(k,X+12,162);x.fillStyle=ink;let fs=24;x.font=`500 ${fs}px ${M},${G}`;while(x.measureText(vv).width>216&&fs>12){fs--;x.font=`500 ${fs}px ${M},${G}`;}x.fillText(vv,X+12,198);});
@@ -950,7 +950,7 @@ async function card(v,info){
  rows.forEach((rw,i)=>{const y=top+i*RH+14;x.font=`500 17px ${M}`;x.textAlign='left';x.fillStyle=dim;x.fillText(rw[0],60,y);x.textAlign='right';x.fillStyle=ink;x.font=`500 17px ${M},${G}`;x.fillText(rw[1],590,y);x.strokeStyle=line;x.beginPath();x.moveTo(60,y+9.5);x.lineTo(590,y+9.5);x.stroke();
   if(Array.isArray(rw[2]))rw[2].forEach((c,j)=>{x.fillStyle=hex(c);x.fillRect(632+j*52,y-15,44,20);});else if(rw[2]!=null){const bx=632,bw=388,p=clamp(rw[2],0,1);x.strokeStyle=D?'#454b48':'#bfc3c1';x.beginPath();x.moveTo(bx,y-5.5);x.lineTo(bx+bw,y-5.5);x.stroke();x.fillStyle=acc;x.fillRect(bx,y-8,p*bw,5);x.fillStyle=ink;x.fillRect(bx+p*bw-5,y-11,10,10);}});
  const fy=top+rows.length*RH+40;x.fillStyle=ink;x.fillRect(60,fy-22,960,2);x.textAlign='left';x.font=`400 22px ${S}`;x.fillText(info.msg,60,fy+12);
- x.font=`500 15px ${M}`;x.fillStyle=dim;x.fillText(L('確認','CHECKED'),60,fy+62);x.strokeStyle=dim;x.beginPath();x.moveTo(140,fy+64);x.lineTo(420,fy+64);x.stroke();x.fillText(info.foot,60,fy+98);x.textAlign='right';x.fillText('Petri — digital agar art',1020,fy+98);
+ x.font=`500 15px ${M}`;x.fillStyle=dim;x.fillText(L('確認','CHECKED'),60,fy+62);x.strokeStyle=dim;x.beginPath();x.moveTo(140,fy+64);x.lineTo(420,fy+64);x.stroke();x.fillText(info.foot,60,fy+98);x.textAlign='right';x.fillText('Umwelt Culture — digital agar art',1020,fy+98);
  showImg(cv,info.file);}
 const lpos=(f,a,b)=>Math.log(f/a)/Math.log(b/a);
 
@@ -1001,7 +1001,7 @@ $('tsnap').onclick=()=>{if(!tv)return;const s=tv.sim,g=tG,S=g.S,R=g.R,t=hm(s.t);
   caption:L(`今日のシャーレ。接種後 ${s.t} 分（${t}）。`,`Today’s plate, ${s.t} min after inoculation (${t}).`),
   rows:[['STEP',`${s.t} / 1440`,s.t/1440],['COVERAGE',(s.cov/s.area*100).toFixed(1)+' %',s.cov/s.area],['DAY OF YEAR',`${R.doy} / ${R.ylen}`,R.doy/R.ylen],['FREQUENCY',f1(S.freq)+' HZ',lpos(S.freq,174,963)],['WAVELENGTH',S.Ls.nm.toFixed(0)+' NM',(S.Ls.nm-380)/400],['HUE',Math.round(S.Hd)+'°',S.Hd/360],
    ['PLANET',`${S.P.en.toUpperCase()} ${S.P.f} HZ`,(S.P.f-126)/96],['MOON',`${R.age.toFixed(1)} ${R.ph[1].toUpperCase()}`,R.age/29.53],['SPORES',String(g.n),g.n/33],['FUSION',String(s.sparks.length),s.sparks.length/280],['STRAINS',g.types.map(k=>STR[k].c).join(' · '),null],['COLOUR','',S.stops.slice(0,7)]],
-  msg:L(`所見：0時から ${t} まで培養。被覆率 ${(s.cov/s.area*100).toFixed(1)}%。`,`Remarks: cultured 00:00–${t}. Coverage ${(s.cov/s.area*100).toFixed(1)}%.`),foot:'seed '+s.g.seed,file:'petri-today-'+tDay});};
+  msg:L(`所見：0時から ${t} まで培養。被覆率 ${(s.cov/s.area*100).toFixed(1)}%。`,`Remarks: cultured 00:00–${t}. Coverage ${(s.cov/s.area*100).toFixed(1)}%.`),foot:'seed '+s.g.seed,file:'umweltculture-today-'+tDay});};
 const f1=v=>v.toFixed(1);
 
 /* ---------- §2 personal ---------- */
@@ -1064,8 +1064,8 @@ $('psnap').onclick=()=>{if(!pv||!pR)return;const R=pR,s=pv.sim,S=pG.S,showN=$('o
  card(pv,{kind:'PERSONAL SPECIMEN',code,date:birth,medium:R.sg[1].toUpperCase(),whoK:'SUBJECT',who:showN?pName:'—',tag:showD?`day ${d.toLocaleString('en-US')}`:H?Q:`t = ${s.t}`,title:showN?pName.toUpperCase():code,num:H?'··':String(R.lp),
   caption:L(`個人標本。仕上げ${L(...FINL[pG.finish])}・光${L(...LITL[pG.light])}。`,`Personal specimen. ${FINL[pG.finish][1]} finish, ${LITL[pG.light][1].toLowerCase()}.`),rows,
   msg:growing(s)?L('所見：熟成中。','Remarks: still maturing.'):showD?L(`所見：生まれてから ${R.days.toLocaleString()} 日ぶんの、いのちの広がり。`,`Remarks: ${R.days.toLocaleString('en-US')} days of a life, spread across agar.`):L('所見：この人だけの、ただひとつの皿。','Remarks: one plate, for one person.'),
-  foot:H?'seed ····':'seed '+s.g.seed,file:H?'petri-specimen':'petri-specimen-'+s.g.seed}).then(()=>{pv.label=label;});};
-$('pdish').onclick=()=>{if(!pv)return;const c=mkc(1200);pv.drawTo(c.getContext('2d'),600,600,540,LIGHT);showImg(c,'petri-plate-'+pv.sim.g.seed);};
+  foot:H?'seed ····':'seed '+s.g.seed,file:H?'umweltculture-specimen':'umweltculture-specimen-'+s.g.seed}).then(()=>{pv.label=label;});};
+$('pdish').onclick=()=>{if(!pv)return;const c=mkc(1200);pv.drawTo(c.getContext('2d'),600,600,540,LIGHT);showImg(c,'umweltculture-plate-'+pv.sim.g.seed);};
 $('toRules').onclick=()=>go('rules');
 let ac;$('chord').onclick=()=>{if(!pG)return;try{ac=ac||new AudioContext();const t0=ac.currentTime,S=pG.S,R=pR,fs=[[S.freq,'sine',.15],[S.P.f,'triangle',.06],[R.ruler.f,'sine',.08]];if(R.hour)fs.push([R.hour.planet.f*2,'sine',.05]);if(S.nf)fs.push([S.nf,'sine',.09]);
  fs.forEach(([f,ty,v],i)=>{const o=ac.createOscillator(),gn=ac.createGain();o.type=ty;o.frequency.value=f;gn.gain.setValueAtTime(0,t0);gn.gain.linearRampToValueAtTime(v,t0+.5+i*.45);gn.gain.exponentialRampToValueAtTime(.0001,t0+7.5);o.connect(gn).connect(ac.destination);o.start(t0);o.stop(t0+7.7);});}catch(e){}};
@@ -1100,7 +1100,7 @@ const newPlate=()=>{const sd=(Math.random()*9000|0)+1000;return style?stylePlate
 $('newp').onclick=()=>openDish(newPlate());
 $('stys').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;style=b.dataset.s;tcol={};openDish(newPlate());});$('dClear').onclick=()=>openDish(emptyG());
 $('fuse').onclick=()=>{dv.sim.fuse=!dv.sim.fuse;paintUI();};$('ann').onclick=()=>{dv.ann=!dv.ann;dv.draw();paintUI();};$('cond').onclick=()=>{dv.sim.g.cond=!dv.sim.g.cond;dv.draw();paintUI();};
-$('snap').onclick=()=>{const c=mkc(1200),x=c.getContext('2d');x.fillStyle=getComputedStyle(root).getPropertyValue('--bg').trim()||'#fff';x.fillRect(0,0,1200,1200);dv.drawTo(x,600,600,520,LIGHT);showImg(c,'petri-bench-'+dv.sim.g.seed);};
+$('snap').onclick=()=>{const c=mkc(1200),x=c.getContext('2d');x.fillStyle=getComputedStyle(root).getPropertyValue('--bg').trim()||'#fff';x.fillRect(0,0,1200,1200);dv.drawTo(x,600,600,520,LIGHT);showImg(c,'umweltculture-bench-'+dv.sim.g.seed);};
 
 /* ---------- image palettes ---------- */
 const cd=(a,b)=>(a[0]-b[0])**2*.3+(a[1]-b[1])**2*.59+(a[2]-b[2])**2*.11;
@@ -1135,16 +1135,16 @@ function buildGallery(){const fresh=[];for(let i=0;i<N;i++){if(keep[i]&&grid.chi
 $('stys12').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;gStyle=b.dataset.s;if(gPals){gPals=null;$('gprev').hidden=true;$('imgOff').hidden=true;}batch=(batch+137)%100000;buildGallery();});
 $('kclear').onclick=()=>{keep=Array(N).fill(null);saveKeep();keepUI();};$('reseed').onclick=()=>{batch=(batch+137)%100000;buildGallery();};
 $('gsave').onclick=()=>{const C=4,R=3,cell=380,gap=36,pd=80,lab=56,top=150,Wc=pd*2+C*cell+(C-1)*gap,Hc=top+pd+R*(cell+lab)+(R-1)*gap,cv=mkc(1);cv.width=Wc;cv.height=Hc;const x=cv.getContext('2d'),ink=LIGHT?'#111':'#eee';
- x.fillStyle=$('bgc').value;x.fillRect(0,0,Wc,Hc);x.fillStyle=ink;x.font='600 40px "Archivo",sans-serif';x.fillText('SPECIMEN SET — PLATE 12',pd,82);x.font='500 18px "DM Mono",monospace';x.fillText(`B-${pad(batch,5)} · ${tDay.replace(/-/g,'.')} · Petri Laboratory`,pd,116);x.fillRect(pd,130,Wc-pd*2,3);
+ x.fillStyle=$('bgc').value;x.fillRect(0,0,Wc,Hc);x.fillStyle=ink;x.font='600 40px "Archivo",sans-serif';x.fillText('SPECIMEN SET — PLATE 12',pd,82);x.font='500 18px "DM Mono",monospace';x.fillText(`B-${pad(batch,5)} · ${tDay.replace(/-/g,'.')} · Umwelt Culture`,pd,116);x.fillRect(pd,130,Wc-pd*2,3);
  gviews.forEach((v,i)=>{const X=pd+(i%C)*(cell+gap),Y=top+20+((i/C)|0)*(cell+lab+gap);v.drawTo(x,X+cell/2,Y+cell/2,cell*.45,LIGHT);x.font='500 16px "DM Mono",monospace';x.fillStyle=ink;x.textAlign='left';x.fillText(`S-${pad(i+1)}  ${plateId(v.sim.g)}`,X,Y+cell+24);x.textAlign='right';x.fillText(mName(v.sim.g.pal)||'image',X+cell,Y+cell+24);x.textAlign='left';x.fillStyle=LIGHT?'#666':'#aaa';x.fillText([...new Set(v.sim.g.cols.map(c=>STR[c.t].c))].join(' · '),X,Y+cell+46);});
- showImg(cv,'petri-plate12-'+tDay);};
+ showImg(cv,'umweltculture-plate12-'+tDay);};
 $('imgf2').addEventListener('change',async e=>{const fs=[...e.target.files].filter(f=>/^image\//.test(f.type)).slice(0,12);if(!fs.length)return;const got=(await Promise.all(fs.map(loadOne))).filter(Boolean);e.target.value='';if(!got.length)return;
  gUrls.forEach(u=>URL.revokeObjectURL(u));gPals=got.map(o=>o.cl);gUrls=got.map(o=>o.url);keep=Array(N).fill(null);saveKeep();
  $('gprev').innerHTML=`<div class="mprev">${gPals.map((cl,k)=>`<figure><img src="${gUrls[k]}" alt="IMG ${k+1}"><figcaption>IMG ${k+1}</figcaption><div class="pbar">${cl.map(o=>`<span style="flex:${o.f.toFixed(3)};background:${hex(o.c)}"></span>`).join('')}</div></figure>`).join('')}</div>`;$('gprev').hidden=false;$('imgOff').hidden=false;buildGallery();});
 $('imgOff').onclick=()=>{gPals=null;gUrls.forEach(u=>URL.revokeObjectURL(u));gUrls=[];$('gprev').hidden=true;$('imgOff').hidden=true;buildGallery();};
 
 /* ---------- share ---------- */
-const SITE=/claude|anthropic/.test(location.hostname)||location.protocol==='file:'?'https://claude.ai/artifact/J5hsF6HNbLTLronrfWVmpo':location.href.split('#')[0],TAGS=['MyPetri','agarart'];
+const SITE=/claude|anthropic/.test(location.hostname)||location.protocol==='file:'?'https://claude.ai/artifact/J5hsF6HNbLTLronrfWVmpo':location.href.split('#')[0],TAGS=['UmweltCulture','weltgeistlab'];
 function shareText(k){if(k==='t'&&tG){const S=tG.S;return L(`今日の培養報告 ${tDay.replace(/-/g,'.')} ✳ ${f1(S.freq)} Hz の響きを ${S.Ls.nm.toFixed(0)} nm の光に置きかえて、${tG.n}つの胞子が育っています`,`Today’s culture report ${tDay.replace(/-/g,'.')} ✳ ${f1(S.freq)} Hz of sound turned into ${S.Ls.nm.toFixed(0)} nm of light, ${tG.n} spores growing`);}
  return L('わたしの名前と誕生日から、こんなカビが育ちました ✳ あなたの誕生日なら何が育つ？','A mould grown from my name and birthday ✳ What would grow from yours?');}
 function snsURL(k,w){const t=shareText(w),u=SITE,e=encodeURIComponent,h=TAGS.map(x=>'#'+x).join(' ');return k==='x'?`https://x.com/intent/post?text=${e(t)}&url=${e(u)}&hashtags=${e(TAGS.join(','))}`:k==='threads'?`https://www.threads.net/intent/post?text=${e(t+'\n'+u+'\n'+h)}`:k==='bsky'?`https://bsky.app/intent/compose?text=${e(t+'\n'+u+'\n'+h)}`:k==='line'?`https://social-plugins.line.me/lineit/share?url=${e(u)}&text=${e(t)}`:`https://www.facebook.com/sharer/sharer.php?u=${e(u)}`;}
